@@ -1,0 +1,21 @@
+- name: Login to GHCR
+  docker_login:
+    registry: ghcr.io
+    username: pnc3434
+    password: "{{ ghcr_token }}"
+
+- name: Pull app image
+  docker_image:
+    name: "{{ app_image }}"
+    source: pull
+    timeout: 300
+
+- name: Run app container
+  docker_container:
+    name: devops-ci-app
+    image: "{{ app_image }}"
+    state: started
+    restart_policy: always
+    ports:
+      - "127.0.0.1:5000:5000"
+    timeout: 300

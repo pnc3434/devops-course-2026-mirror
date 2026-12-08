@@ -1,0 +1,2 @@
+app_image: ghcr.io/pnc3434/devops-ci-app:latest
+app_tag: latest

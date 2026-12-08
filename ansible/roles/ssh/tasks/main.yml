@@ -1,0 +1,12 @@
+- name: Create devops user
+  user:
+    name: devops
+    groups: sudo, docker
+    append: yes
+    shell: /bin/bash
+
+- name: Copy SSH key for devops
+  authorized_key:
+    user: devops
+    state: present
+    key: "{{ lookup('file', '~/.ssh/devops_vm.pub') }}"
